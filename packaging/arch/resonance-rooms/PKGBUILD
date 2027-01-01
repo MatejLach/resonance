@@ -16,7 +16,7 @@ source=(
     'resonance-rooms.service'
 )
 sha256sums=(
-    'SKIP'
+    'afdee38924afc8212c87446acbdd1133652bbfe4194872d84ae606d071f8b971'
     'b3a6d90f74319ade4ab8605d4a8fe4d5f2d847e989b602075c69113a3bc62140'
     'b905a7414ce4d54e16b3c25ca1ffba857ae1c5b891f80500b01a1528f3996a8c'
 )

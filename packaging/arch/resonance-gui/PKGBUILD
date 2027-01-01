@@ -39,7 +39,7 @@ source=(
     'resonance.desktop'
 )
 sha256sums=(
-    'SKIP'
+    'afdee38924afc8212c87446acbdd1133652bbfe4194872d84ae606d071f8b971'
     'f0fe89620c2b019fde4be19485d8260df4652737ef74830a02cab0add3165e65'
 )
 

@@ -43,7 +43,7 @@ source=(
     'resonance-server.service'
 )
 sha256sums=(
-    'SKIP'
+    'afdee38924afc8212c87446acbdd1133652bbfe4194872d84ae606d071f8b971'
     'ca32df97ad95232fc517a1eb5029be58518459641eab15f9a05dc3903d37126d'
     '65b3eac3cc6f0705c4bfc56a4b51fe45ab731b8ad96e41f5c3c705ddbb5d706b'
 )

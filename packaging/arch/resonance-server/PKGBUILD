@@ -26,7 +26,7 @@ source=(
     'resonance-server.sysusers'
 )
 sha256sums=(
-    'SKIP'
+    'afdee38924afc8212c87446acbdd1133652bbfe4194872d84ae606d071f8b971'
     'ce1f7951765ccec8f8ce9e3ea9577d3594eef497fc61df10a417f57c91098ba8'
     '70dc34425fda52102d9f751368ccedb2a117b6e856a729a98d5a23878f3e98dc'
     'b2f896c411fd444ee1e9abfe0f9d3948de54c5b74f132de169d482918aee5e2a'

@@ -16,7 +16,7 @@ source=(
     'resonance-bridge.service'
 )
 sha256sums=(
-    'SKIP'
+    'afdee38924afc8212c87446acbdd1133652bbfe4194872d84ae606d071f8b971'
     'cb38eb24107e7cc56be9d6bb5cb607fcd426ebee71d6bb7eeae62f073f7118fd'
     '5bc74993b28d8242f3e0dad151b0239397e63ff83e012f3266e179d6acb03de5'
 )
