@@ -1,0 +1,18 @@
+[Unit]
+Description=Resonance Bridge (RASP Bit-Perfect Audio Endpoint for Volumio 4)
+After=network-online.target sound.target volumio.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=volumio
+Group=volumio
+SupplementaryGroups=audio
+Environment=RUST_LOG=info,resonance_bridge=info
+EnvironmentFile=-/data/configuration/audio_interface/resonance_bridge/bridge.env
+ExecStart=/usr/local/bin/resonance-bridge-launch
+Restart=on-failure
+RestartSec=3
+Nice=-10
+LimitMEMLOCK=infinity
+NoNewPrivileges=true

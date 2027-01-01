@@ -1,0 +1,87 @@
+{
+  "page": {
+    "label": "TRANSLATE.RESONANCE_BRIDGE.PAGE_TITLE"
+  },
+  "sections": [
+    {
+      "id": "section_general",
+      "element": "section",
+      "label": "TRANSLATE.RESONANCE_BRIDGE.SECTION_GENERAL",
+      "description": "TRANSLATE.RESONANCE_BRIDGE.SECTION_GENERAL_DESC",
+      "icon": "fa-music",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "audio_interface/resonance_bridge",
+        "method": "saveSettings"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.RESONANCE_BRIDGE.SAVE",
+        "data": [
+          "friendly_name",
+          "direct_hw_only",
+          "custom_device",
+          "http_port",
+          "rasp_port",
+          "enable_mdns",
+          "auth_token"
+        ]
+      },
+      "content": [
+        {
+          "id": "friendly_name",
+          "type": "text",
+          "element": "input",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.FRIENDLY_NAME",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.FRIENDLY_NAME_DOC",
+          "value": ""
+        },
+        {
+          "id": "direct_hw_only",
+          "element": "switch",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.DIRECT_HW_ONLY",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.DIRECT_HW_ONLY_DOC",
+          "value": true
+        },
+        {
+          "id": "custom_device",
+          "type": "text",
+          "element": "input",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.CUSTOM_DEVICE",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.CUSTOM_DEVICE_DOC",
+          "value": ""
+        },
+        {
+          "id": "http_port",
+          "type": "number",
+          "element": "input",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.HTTP_PORT",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.HTTP_PORT_DOC",
+          "value": 8766
+        },
+        {
+          "id": "rasp_port",
+          "type": "number",
+          "element": "input",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.RASP_PORT",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.RASP_PORT_DOC",
+          "value": 8768
+        },
+        {
+          "id": "enable_mdns",
+          "element": "switch",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.ENABLE_MDNS",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.ENABLE_MDNS_DOC",
+          "value": true
+        },
+        {
+          "id": "auth_token",
+          "type": "password",
+          "element": "input",
+          "label": "TRANSLATE.RESONANCE_BRIDGE.AUTH_TOKEN",
+          "doc": "TRANSLATE.RESONANCE_BRIDGE.AUTH_TOKEN_DOC",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

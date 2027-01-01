@@ -1,0 +1,102 @@
+id = "org.resonance.observer.lastfm"
+name = "Last.fm Scrobbler"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Scrobbles completed plays, updates Now Playing status, and optionally syncs loved tracks to Last.fm with offline retry queuing."
+license = "AGPL-3.0-or-later"
+homepage = "https://resonance-player.org"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["playback_observer"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = ["ws.audioscrobbler.com"]
+allow_lan = false
+kv_storage = true
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 100000000
+
+[[settings]]
+key = "api_key"
+label = "Last.fm API Key"
+description = "Create an API account at https://www.last.fm/api/account/create and paste your API key."
+kind = "secret"
+
+[[settings]]
+key = "api_secret"
+label = "Last.fm Shared Secret"
+description = "The shared secret paired with your Last.fm API key (used to sign scrobble requests)."
+kind = "secret"
+
+[[settings]]
+key = "username"
+label = "Last.fm Username"
+description = "Filled automatically after authorization, or enter your Last.fm username."
+kind = "string"
+default = ""
+
+[[settings]]
+key = "session_key"
+label = "Session Key"
+description = "Filled automatically when you complete authorization below."
+kind = "secret"
+
+[[settings]]
+key = "scrobble_threshold_pct"
+label = "Scrobble Threshold (%)"
+description = "Minimum percentage of a track (30s or longer) that must be played before scrobbling (also scrobbles after 4 minutes)."
+kind = "number"
+default = 50
+min = 25
+max = 95
+step = 5
+
+[[settings]]
+key = "send_now_playing"
+label = "Update Now Playing"
+description = "Send track.updateNowPlaying to Last.fm when playback starts."
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "sync_loved_tracks"
+label = "Sync Loved Tracks"
+description = "Call track.love on Last.fm when you love a track in Discover."
+kind = "boolean"
+default = true
+
+[ui]
+title = "Last.fm Scrobbler"
+
+[[ui.elements]]
+kind = "section"
+title = "Account & API Credentials"
+description = "Enter your Last.fm API key and shared secret, click Get Authorization Link, approve Resonance in your browser, then click Complete Authorization."
+elements = [
+  { kind = "setting", setting_key = "api_key" },
+  { kind = "setting", setting_key = "api_secret" },
+  { kind = "setting", setting_key = "username" },
+  { kind = "setting", setting_key = "session_key" },
+]
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "get_auth_url", label = "Get Authorization Link", description = "Request a Last.fm login token and authorization URL", style = "primary" },
+  { id = "complete_auth", label = "Complete Authorization", description = "Exchange the approved token for a permanent Last.fm session key", style = "secondary" },
+  { id = "verify_connection", label = "Verify Connection", description = "Verify your Last.fm session and account status", style = "secondary" },
+]
+
+[[ui.elements]]
+kind = "section"
+title = "Scrobbling Rules"
+description = "Runs asynchronously outside the audio pipeline and never affects bit-perfect playback."
+elements = [
+  { kind = "setting", setting_key = "scrobble_threshold_pct" },
+  { kind = "setting", setting_key = "send_now_playing" },
+  { kind = "setting", setting_key = "sync_loved_tracks" },
+]

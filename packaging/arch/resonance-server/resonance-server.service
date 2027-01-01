@@ -1,0 +1,28 @@
+[Unit]
+Description=Resonance Headless Music Server
+Documentation=https://resonance-player.org https://github.com/MatejLach/resonance
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=resonance
+Group=audio
+SupplementaryGroups=audio
+StateDirectory=resonance
+Environment=XDG_DATA_HOME=/var/lib/resonance/.local/share
+EnvironmentFile=-/etc/resonance/server.env
+ExecStart=/usr/bin/resonance-server --config /etc/resonance/config.toml
+Restart=on-failure
+RestartSec=3
+
+AmbientCapabilities=CAP_SYS_ADMIN CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/resonance
+
+[Install]
+WantedBy=multi-user.target

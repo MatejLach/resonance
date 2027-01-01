@@ -1,0 +1,13 @@
+[package]
+name = "resonance-plugin-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Safe Rust SDK for authoring sandboxed WebAssembly (.rplugin) plugins for Resonance"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

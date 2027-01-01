@@ -1,0 +1,17 @@
+post_install() {
+    cat <<'EOF'
+==> Resonance quick start:
+
+  - Launch `resonance` from your application menu or terminal (Embedded Server
+    mode starts automatically; configuration lives in ~/.config/resonance/).
+  - For direct bit-perfect ALSA hw:X,Y DAC output, add your user to the `audio`
+    group and log back in:
+      sudo usermod -aG audio "$USER"
+  - Optional background server unit (if you prefer running it separately):
+      systemctl --user enable --now resonance-server.service
+
+  Documentation:
+    https://resonance-player.org/docs/#arch-linux
+    https://resonance-player.org/docs/#audio-protocols
+EOF
+}

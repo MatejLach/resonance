@@ -1,0 +1,35 @@
+{
+  "name": "resonance_bridge",
+  "version": "0.1.0",
+  "description": "Resonance Bridge (RASP) bit-perfect direct-ALSA endpoint for Volumio 4",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --check index.js && sh -n install.sh && sh -n uninstall.sh && sh -n start-bridge.sh"
+  },
+  "author": "Resonance Contributors",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MatejLach/resonance.git"
+  },
+  "volumio_info": {
+    "prettyName": "Resonance Bridge",
+    "icon": "fa-music",
+    "plugin_type": "audio_interface",
+    "architectures": [
+      "armhf",
+      "amd64"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "boot_priority": 4
+  },
+  "dependencies": {
+    "kew": "^0.7.0",
+    "v-conf": "^1.4.0"
+  }
+}

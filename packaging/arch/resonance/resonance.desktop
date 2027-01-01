@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Resonance
+GenericName=Lossless Music Player
+Comment=Audiophile music player, streamer-aware music server & library manager
+Exec=resonance
+Icon=resonance
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=music;flac;alac;lossless;audiophile;dac;upnp;dlna;openhome;
+StartupWMClass=resonance

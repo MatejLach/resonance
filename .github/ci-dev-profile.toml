@@ -1,0 +1,13 @@
+# Override Cargo.toml's [profile.dev.package] opt-level = 3 settings in CI so
+# cold-cache debug and test builds stay fast while local dev builds keep -O3.
+[profile.dev.package]
+gpui = { opt-level = 0 }
+gpui-component = { opt-level = 0 }
+gpui-kit = { opt-level = 0 }
+gpui-kit-assets = { opt-level = 0 }
+taffy = { opt-level = 0 }
+ttf-parser = { opt-level = 0 }
+image = { opt-level = 0 }
+zune-jpeg = { opt-level = 0 }
+zenavif = { opt-level = 0 }
+rav1d-safe = { opt-level = 0 }

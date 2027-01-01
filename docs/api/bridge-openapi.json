@@ -1,0 +1,369 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Resonance Bridge Endpoint API",
+    "version": "1.0.0",
+    "license": {
+      "name": "GNU Affero General Public License v3.0 or later",
+      "identifier": "AGPL-3.0-or-later",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.en.html"
+    },
+    "description": "Wire protocol implemented by `resonance-bridge` (and optionally by any third-party client,\nmobile app, or embedded streamer that wants to expose its local audio DAC as a native\nbit-perfect playback zone inside Resonance Core).\n\n### Transport Architecture (RASP + HTTP API v1)\n- **HTTP API v1** (`--port`, default `8766`): 4 lightweight JSON endpoints for endpoint\n  discovery, hardware capability inspection, live read-only status/metering, and immediate\n  DAC release (`/api/v1/info`, `/api/v1/devices`, `/api/v1/devices/{id}/state`,\n  `/api/v1/devices/{id}/stop`).\n- **RASP Binary UDP Clock** (`rasp_clock_port`, default `8766`): 48-byte 4-timestamp\n  `CLOCK_MONOTONIC_RAW` ping-pong packets (`RCLK`) for Kalman offset and crystal skew lock.\n- **RASP Binary TCP Audio & Control** (`rasp_audio_port`, default `8768`): authenticated\n  sample-indexed integer PCM streaming, deferred hardware readiness (`StreamSetup` ->\n  `StreamReady`), sample-exact scheduled starts (`StartAt`), continuous Master-to-Follower\n  `ClockAnchor` synchronization, gapless track transitions, and live acoustic telemetry.\n  See `docs/api/RASP_PROTOCOL.md` (*RASP v1 Binary Wire Protocol Specification*) for exact\n  packet layouts, opcodes, authentication digests, and flag bitmasks.\n\n### Discovery & Authentication\n- **mDNS/DNS-SD service**: `_resonance-bridge._tcp.local.` (default HTTP/UDP clock port `8766`)\n  - TXT records: `id=<bridge_id>`, `name=<display_name>`, `ver=<version>`, `rasp_clock=<udp_port>`, `rasp_audio=<tcp_port>`\n- **Manual registration**: `POST /api/v1/devices/manual` on Resonance Core with\n  `{\"description_url\": \"bridge://[token@]<host>:8766\"}`.\n- **Optional Bearer auth**: When configured with `--token-file`, `RESONANCE_BRIDGE_TOKEN`, or `--token`,\n  every HTTP endpoint requires `Authorization: Bearer <token>`, RASP UDP clock packets carry a keyed\n  BLAKE3 MAC, and RASP TCP sessions authenticate with a BLAKE3 handshake digest.\n"
+  },
+  "servers": [
+    {
+      "url": "http://{host}:{port}",
+      "description": "Resonance Bridge endpoint",
+      "variables": {
+        "host": {
+          "default": "127.0.0.1"
+        },
+        "port": {
+          "default": "8766"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+    },
+    {
+      "bearerAuth": [
+
+      ]
+    }
+  ],
+  "paths": {
+    "/api/v1/info": {
+      "get": {
+        "summary": "Bridge identity, platform info, and RASP binary transport ports",
+        "operationId": "getBridgeInfo",
+        "responses": {
+          "200": {
+            "description": "Bridge identity metadata and RASP UDP/TCP port bindings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeInfoResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "summary": "List local direct-hardware audio outputs exposed by this bridge",
+        "operationId": "listBridgeDevices",
+        "responses": {
+          "200": {
+            "description": "Array of direct-hardware outputs with exact native sample rates and bit depths.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BridgeDeviceInfo"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/state": {
+      "get": {
+        "summary": "Read-only live playback status, acoustic position, hardware delay, and PCM meters",
+        "operationId": "bridgeState",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeviceId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current output state and passive acoustic-aligned metering telemetry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeStateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/BridgeError"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/stop": {
+      "post": {
+        "summary": "Immediately stop RASP playback and release the OS hardware DAC handle",
+        "operationId": "bridgeStop",
+        "description": "Halts any active RASP audio stream on this device and immediately drops the underlying\nALSA / CoreAudio / WASAPI hardware handle. Used by companion plugins (such as the Volumio 4\nvolatile handoff controller) and external clients to reclaim the DAC instantly.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DeviceId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stopped and hardware DAC released.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/BridgeError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Optional shared secret configured via `--token-file`, `RESONANCE_BRIDGE_TOKEN`, or `--token`."
+      }
+    },
+    "parameters": {
+      "DeviceId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Bridge-local device ID returned by `GET /api/v1/devices` (e.g. `alsa-hw-1,0`).",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Missing or invalid Bearer token.",
+        "headers": {
+          "WWW-Authenticate": {
+            "description": "Bearer authentication challenge (`Bearer`).",
+            "schema": {
+              "type": "string",
+              "example": "Bearer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BridgeErrorBody"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Cross-origin browser request rejected.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BridgeErrorBody"
+            }
+          }
+        }
+      },
+      "BridgeError": {
+        "description": "Bridge device not found or request error.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BridgeErrorBody"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "BridgeInfoResponse": {
+        "type": "object",
+        "required": [
+          "bridge_id",
+          "name",
+          "version",
+          "api_version",
+          "platform",
+          "device_count",
+          "rasp_clock_port",
+          "rasp_audio_port"
+        ],
+        "properties": {
+          "bridge_id": {
+            "type": "string",
+            "example": "rb-living-room-pi"
+          },
+          "name": {
+            "type": "string",
+            "example": "Living Room DAC Bridge"
+          },
+          "version": {
+            "type": "string",
+            "example": "0.1.0"
+          },
+          "api_version": {
+            "type": "integer",
+            "example": 1
+          },
+          "platform": {
+            "type": "string",
+            "example": "linux/aarch64"
+          },
+          "device_count": {
+            "type": "integer"
+          },
+          "rasp_clock_port": {
+            "type": "integer",
+            "format": "uint16",
+            "description": "Binary UDP port serving RASP 4-timestamp clock sync packets (`RCLK`, default matches HTTP port `8766`).",
+            "example": 8766
+          },
+          "rasp_audio_port": {
+            "type": "integer",
+            "format": "uint16",
+            "description": "Binary TCP port serving RASP sample-indexed integer PCM audio and telemetry frames (default `8768`).",
+            "example": 8768
+          }
+        }
+      },
+      "BridgeDeviceInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "hw_device_path",
+          "capabilities"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "alsa-hw-1,0"
+          },
+          "name": {
+            "type": "string",
+            "example": "Topping D90 III (USB DAC)"
+          },
+          "hw_device_path": {
+            "type": "string",
+            "example": "hw:1,0"
+          },
+          "manufacturer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "$ref": "./openapi.json#/components/schemas/DeviceCapabilities"
+          }
+        }
+      },
+      "BridgeStateResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "position_ms",
+          "duration_ms",
+          "hw_delay_ms",
+          "meters"
+        ],
+        "properties": {
+          "status": {
+            "$ref": "./openapi.json#/components/schemas/PlaybackStatus"
+          },
+          "position_ms": {
+            "type": "integer",
+            "format": "uint64"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "format": "uint64"
+          },
+          "hw_delay_ms": {
+            "type": "integer",
+            "format": "uint32",
+            "description": "Live hardware/DMA buffer delay in milliseconds reported by the DAC sink."
+          },
+          "meters": {
+            "$ref": "./openapi.json#/components/schemas/AudioMeterSnapshot"
+          },
+          "signal_path": {
+            "oneOf": [
+              {
+                "$ref": "./openapi.json#/components/schemas/SignalPath"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "BridgeErrorBody": {
+        "type": "object",
+        "required": [
+          "error",
+          "bit_perfect_blocked"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "bit_perfect_blocked": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

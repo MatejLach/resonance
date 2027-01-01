@@ -1,0 +1,49 @@
+post_install() {
+    cat <<'EOF'
+==> Resonance Rooms quick start (P2P collaborative playlists):
+
+  1. Choose the systemd service that matches how you deploy Resonance:
+
+     Option A — Run alongside resonance-server (24/7 system service):
+       sudo systemctl enable --now resonance-rooms.service
+       (Stores identity & room state in /var/lib/resonance-rooms; place optional
+        tokens like RESONANCE_AUTH_TOKEN or RESONANCE_ROOMS_AUTH_TOKEN in
+        /etc/resonance/rooms.env and customize flags with:
+          sudo systemctl edit resonance-rooms.service)
+
+     Option B — Desktop / laptop user session (systemd --user, active while logged in):
+       systemctl --user enable --now resonance-rooms.service
+       Use this for All-in-One desktop mode, or on a laptop running remote
+       resonance-gui when you prefer rooms to sync only while your desktop
+       session is active rather than 24/7 on the server. To point at a remote
+       resonance-server or set a display name, create a drop-in override:
+         systemctl --user edit resonance-rooms.service
+       with:
+         [Service]
+         ExecStart=
+         ExecStart=/usr/bin/resonance-rooms serve --server http://<server-ip>:8765 --name "Your Name"
+       (Optional tokens go in ~/.config/resonance/rooms.env.)
+
+  2. Check status and create or join a collaborative room:
+       resonance-rooms status
+       resonance-rooms create "Friday Vinyl"
+       resonance-rooms join "resonance-room://v1/..."
+
+     Joined rooms appear automatically as server-side playlists on every
+     connected Resonance GUI/CLI client. When running on a headless server,
+     manage rooms from a remote GUI via an SSH tunnel (port 8767) or
+     RESONANCE_ROOMS_URL (plus RESONANCE_ROOMS_AUTH_TOKEN if enabled).
+
+  Documentation:
+    https://resonance-player.org/docs/#rooms
+    https://resonance-player.org/docs/#arch-linux
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> Restart the rooms service you use after upgrading:
+      sudo systemctl restart resonance-rooms.service   # or systemctl --user restart resonance-rooms.service
+    Docs: https://resonance-player.org/docs/#rooms
+EOF
+}

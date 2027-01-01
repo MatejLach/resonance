@@ -1,0 +1,145 @@
+# Resonance Server Configuration Example
+# Applies to `resonance-server` (headless) and the embedded server inside All-in-One `resonance`.
+# Place at ~/.config/resonance/config.toml (or /etc/resonance/config.toml
+# for the headless resonance-server system service) or pass `--config /path/to/config.toml`.
+# Remote `resonance-gui`, `resonance-bridge`, and `resonance-rooms` do not read this file.
+#
+# Every option supported by ResonanceConfig is listed below with its default value.
+# Omitted keys automatically fall back to safe defaults.
+
+[server]
+# Address to bind the HTTP REST API, WebSocket event bus, and bit-perfect audio streaming server.
+# Defaults to "0.0.0.0" so LAN streamers (Volumio, Eversolo, WiiM, Linn, etc.) can pull streams.
+bind_address = "0.0.0.0"
+# HTTP / WebSocket listen port (default: 8765)
+port = 8765
+# Optional explicit LAN IP/hostname advertised in HTTP stream URLs for UPnP/OpenHome renderers.
+# Leave unset to auto-detect the primary LAN IPv4 address.
+# advertise_host = "192.168.1.50"
+# Allow remote GUI and CLI clients on the LAN to connect to `/api/v1/*` (default: false).
+enable_lan_api = false
+# Optional bearer token required for remote control API calls.
+# auth_token = "replace-with-random-secret"
+# Path to the SQLite library & metadata database file.
+# The paths below match the headless Linux systemd service; when omitted, Resonance stores
+# data in your user data directory (~/.local/share/resonance on Linux, Application Support on macOS,
+# %LOCALAPPDATA%\resonance on Windows).
+database_path = "/var/lib/resonance/resonance.db"
+# Directory for cached cover artwork extracted from local files, NAS shares, and plugins.
+artwork_cache_dir = "/var/lib/resonance/artwork"
+# Base directory where SMB/CIFS and NFS NAS music shares are mounted.
+mounts_dir = "/var/lib/resonance/mounts"
+
+[library]
+# Local filesystem directories to scan for lossless audio (FLAC, ALAC, WAV, AIFF, WavPack, DSD, etc.).
+# Empty by default so Resonance never auto-scans folders you did not explicitly add.
+# Example: folders = ["/mnt/music/lossless", "/mnt/music/hi-res"]
+folders = []
+# Watch configured library folders in real time for added/modified/removed audio files (default: true).
+watch_folders = true
+# Automatically run an incremental library scan when resonance-server starts (default: true).
+scan_on_startup = true
+
+[playback]
+# Optional preferred local direct-hardware DAC device (e.g. ALSA "hw:1,0" on Linux,
+# CoreAudio device UID on macOS, or WASAPI endpoint ID on Windows).
+# Leave unset to let Resonance auto-enumerate all hardware DACs in Devices & Zones.
+# preferred_local_device = "hw:1,0"
+
+[playback.bit_perfect_policy]
+# Strictly refuse shared OS software mixers (PulseAudio / PipeWire mixer / ALSA dmix / plughw).
+require_hardware_exclusive = true
+# Allow bit-exact FLAC/ALAC -> uncompressed WAV/PCM unpack ONLY when a network renderer
+# cannot natively parse the source container (identical sample rate, bit depth, and channels;
+# zero resampling and zero bit-depth truncation).
+allow_lossless_container_unpack = true
+# Strictly forbid software PCM volume scaling (hardware DAC/amp or renderer volume only).
+forbid_software_volume = true
+
+[protocols]
+# Enable local direct-hardware audio output (ALSA hw:X,Y on Linux, CoreAudio hog mode on macOS,
+# WASAPI exclusive mode on Windows) (default: true).
+enable_local_audio = true
+# Enable UPnP/DLNA AVTransport & RenderingControl discovery and playback (default: true).
+enable_upnp = true
+# Enable OpenHome Playlist, Volume, and Time discovery and playback (default: true).
+enable_openhome = true
+# Enable SlimProto (Squeezelite) server for Eversolo, WiiM, Volumio, piCorePlayer, Moode, etc. (default: true).
+enable_slimproto = true
+# TCP/UDP port for the SlimProto control server (standard Squeezelite port: 3483).
+slimproto_port = 3483
+# Enable MPD Direct TCP control discovery & hi-res lossless playback (Volumio, Moode, Pi) (default: true).
+enable_mpd = true
+# Enable Resonance Bridge (`_resonance-bridge._tcp`) remote bit-perfect DAC / RASP endpoint discovery (default: true).
+enable_resonance_bridge = true
+# Optional static open-protocol network renderers registered on startup (default: []).
+# Supported URI schemes:
+#   - `mpd://192.168.1.50:6600` (or `mpd://:password@192.168.1.50:6600`)
+#   - `bridge://192.168.1.54:8766` (or `bridge://<token>@192.168.1.54:8766`)
+#   - `http://192.168.1.55:49152/description.xml` (UPnP / OpenHome XML)
+# Note: Proprietary hardware output protocols (Sonos, Google Cast / Chromecast, AirPlay) are
+# provided as optional official standalone `.rplugin` packages in Settings -> Plugins.
+manual_devices = []
+# Seconds between LAN discovery sweeps (SSDP + mDNS + enabled renderer plugins) (default: 30).
+discovery_interval_secs = 30
+
+[metadata]
+# Automatically fetch missing lyrics and metadata when new tracks are imported (default: true).
+# Only queries online providers explicitly enabled below; when both are false, no external
+# requests are made. Fetched data is cached in SQLite so tracks, albums, and artists are never
+# fetched twice, and provider rate limits (MusicBrainz 1 req/s, HTTP 429/503) back off cleanly.
+enrich_on_import = true
+# Opt-in (default: false). Pull missing (or time-synchronized LRC) lyrics from LRCLIB.
+enable_lrclib_lyrics = false
+# Base URL for the LRCLIB API (default: "https://lrclib.net").
+lrclib_base_url = "https://lrclib.net"
+# Opt-in (default: false). Enrich track, album, and artist metadata (label, catalog number,
+# release date, composer, genre, MBIDs, album notes, and artist bio) from MusicBrainz.
+enable_musicbrainz = false
+# Base URL for the MusicBrainz WS/2 API (default: "https://musicbrainz.org").
+musicbrainz_base_url = "https://musicbrainz.org"
+# OFF BY DEFAULT (false): Audio files on disk are NEVER touched or modified unless set to true.
+# By default, all enriched lyrics and MusicBrainz metadata live strictly server-side in SQLite.
+# When explicitly set to true, Resonance writes ONLY missing or strictly richer lyrics/tags
+# back into local audio files on disk (preserving existing curated tags and never altering PCM audio).
+write_enriched_metadata_to_files = false
+
+[discover]
+# Optional ListenBrainz Labs similarity lookups using cached MusicBrainz artist IDs (default: false).
+# Strictly opt-in: when false, Discovery runs locally using your listening history, metadata graph,
+# and local acoustic features without making external similarity requests.
+enable_listenbrainz_similarity = false
+# Base URL for ListenBrainz Labs similarity API (default: "https://labs.api.listenbrainz.org").
+listenbrainz_labs_base_url = "https://labs.api.listenbrainz.org"
+# Local pure-Rust acoustic feature extraction (tempo/BPM, brightness, warmth, energy, dynamic range).
+# On by default and strictly local/read-only. Set to false to save CPU and disk I/O on low-power hosts.
+enable_audio_analysis = true
+# Automatically analyze newly imported local tracks in the background when audio analysis is enabled (default: true).
+analyze_on_import = true
+# Days without a play before previously enjoyed tracks are considered forgotten (default: 60).
+forgotten_days_threshold = 60
+
+[plugins]
+# Directory where installed single-file `.rplugin` packages are stored.
+# The path below matches the headless Linux systemd service; when omitted, Resonance uses
+# your user data directory (~/.local/share/resonance/plugins on Linux, Application Support
+# on macOS, %LOCALAPPDATA%\resonance\plugins on Windows).
+plugins_dir = "/var/lib/resonance/plugins"
+# Enable the isolated WebAssembly plugin sandbox runtime (default: true).
+enabled = true
+# Bit-Perfect Mode (default: true): when true, ALL signal-modifying plugins (software volume,
+# DSP, headphone crossfeed, EQ) are kept disabled so playback remains strictly bit-perfect.
+# Non-signal-modifying plugins (lossless music sources, renderer protocols, metadata, Discover,
+# and scrobbler/observer plugins) continue to work.
+strict_bit_perfect_mode = true
+# Hard memory ceiling per isolated plugin sandbox in MiB (clamped 4..=64, default: 32).
+max_plugin_memory_mb = 32
+# Hard WebAssembly instruction fuel budget per real-time DSP audio packet (default: 100_000_000).
+max_dsp_fuel_per_packet = 100000000
+# Hard WebAssembly instruction fuel budget per music-source or renderer RPC call (default: 500_000_000).
+max_rpc_fuel_per_call = 500000000
+
+# Note: Dynamic resources — SMB/NFS NAS shares (with protected credentials), synchronized
+# multi-zone groups & per-zone millisecond calibration offsets, installed plugins & per-plugin
+# settings, and live `[metadata]` / `[discover]` runtime overrides — are persisted in SQLite and
+# managed via the GUI Settings / Devices views, `resonance-cli`, or the REST API (`/api/v1/*`).

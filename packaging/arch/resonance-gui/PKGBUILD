@@ -1,0 +1,73 @@
+# Maintainer: Matej Lach <me@matej-lach.me>
+pkgname=resonance-gui
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='GPU-accelerated Resonance desktop client (GUI-only: connects to a remote LAN resonance-server with local ALSA DAC bit-perfect playback)'
+arch=('x86_64' 'aarch64')
+url='https://resonance-player.org'
+license=('AGPL-3.0-or-later')
+install=resonance-gui.install
+depends=(
+    'alsa-lib'
+    'fontconfig'
+    'gcc-libs'
+    'glibc'
+    'libx11'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'vulkan-icd-loader'
+    'wayland'
+    'zstd'
+)
+makedepends=(
+    'cargo'
+    'clang'
+    'pkgconf'
+    'vulkan-headers'
+    'wayland-protocols'
+)
+optdepends=(
+    'resonance-server: run the headless Resonance server on this machine'
+    'vulkan-driver: GPU Vulkan driver required for GPUI hardware rendering'
+)
+provides=('resonance')
+conflicts=('resonance')
+options=('!lto' '!debug')
+source=(
+    "https://github.com/MatejLach/resonance/releases/download/v${pkgver}/resonance-v${pkgver}-src.tar.gz"
+    'resonance.desktop'
+)
+sha256sums=(
+    'SKIP'
+    'f0fe89620c2b019fde4be19485d8260df4652737ef74830a02cab0add3165e65'
+)
+
+prepare() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    # Build GUI-only client without embedded server or SQLite (retains local ALSA bit-perfect DAC output)
+    cargo build --frozen --release -p resonance-gui --no-default-features
+}
+
+package() {
+    cd "$srcdir/resonance-${pkgver}"
+    install -Dm0755 target/release/resonance "$pkgdir/usr/bin/resonance"
+    install -Dm0644 "$srcdir/resonance.desktop" \
+        "$pkgdir/usr/share/applications/resonance.desktop"
+    install -Dm0644 assets/icons/resonance-app-icon.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/resonance.svg"
+
+    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

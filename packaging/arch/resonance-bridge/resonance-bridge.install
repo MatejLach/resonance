@@ -1,0 +1,37 @@
+post_install() {
+    cat <<'EOF'
+==> Resonance Bridge quick start (network DAC endpoint):
+
+  1. Enable and start the bridge service:
+     Headless / dedicated DAC host (system service, recommended; optional env in /etc/resonance/bridge.env):
+       sudo systemctl enable --now resonance-bridge.service
+
+     Or run as a user service (optional env in ~/.config/resonance/bridge.env):
+       systemctl --user enable --now resonance-bridge.service
+
+  2. By default, resonance-bridge listens on:
+       - TCP 8766 (Bridge HTTP API v1)
+       - UDP 8766 (RASP binary clock sync)
+       - TCP 8768 (RASP binary PCM audio stream, --rasp-port)
+     and advertises itself on the LAN via mDNS (_resonance-bridge._tcp).
+     Allow TCP 8766, UDP 8766, and TCP 8768 in your firewall. To customize
+     name, --device, ports, or Bearer token, create a drop-in override:
+       sudo systemctl edit resonance-bridge.service
+
+  3. On your Resonance server, discover the bridge automatically or add it:
+       resonance-cli discover && resonance-cli devices
+       # Or manually: resonance-cli add-device bridge://<host>:8766
+
+  Documentation:
+    https://resonance-player.org/docs/#bridge
+    https://resonance-player.org/docs/#arch-linux
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> Restart the bridge service after upgrading:
+      sudo systemctl restart resonance-bridge.service   # or systemctl --user restart resonance-bridge.service
+    Docs: https://resonance-player.org/docs/#arch-linux
+EOF
+}

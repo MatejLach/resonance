@@ -1,0 +1,77 @@
+# Maintainer: Matej Lach <me@matej-lach.me>
+pkgname=resonance-server
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Headless audiophile (bit-perfect by default), streamer-aware music server and CLI (ALSA exclusive, SlimProto, UPnP/OpenHome, MPD, Resonance Bridge, and plugins)'
+arch=('x86_64' 'aarch64')
+url='https://resonance-player.org'
+license=('AGPL-3.0-or-later')
+install=resonance-server.install
+depends=('alsa-lib' 'gcc-libs' 'glibc' 'sqlite')
+makedepends=('cargo' 'clang' 'pkgconf')
+optdepends=(
+    'resonance-gui: GPU-accelerated desktop client for controlling this server'
+    'resonance-bridge: lightweight headless RASP network DAC endpoint on remote hosts'
+    'resonance-rooms: optional peer-to-peer collaborative playlist companion daemon'
+    'cifs-utils: mount SMB/CIFS NAS music shares (guest and authenticated)'
+    'nfs-utils: mount NFS NAS music shares (sec=sys and Kerberos)'
+)
+conflicts=('resonance')
+backup=('etc/resonance/config.toml')
+options=('!lto' '!debug')
+source=(
+    "https://github.com/MatejLach/resonance/releases/download/v${pkgver}/resonance-v${pkgver}-src.tar.gz"
+    'config.toml'
+    'resonance-server.service'
+    'resonance-server.sysusers'
+)
+sha256sums=(
+    'SKIP'
+    'ce1f7951765ccec8f8ce9e3ea9577d3594eef497fc61df10a417f57c91098ba8'
+    '70dc34425fda52102d9f751368ccedb2a117b6e856a729a98d5a23878f3e98dc'
+    'b2f896c411fd444ee1e9abfe0f9d3948de54c5b74f132de169d482918aee5e2a'
+)
+
+prepare() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo build --frozen --release -p resonance-server -p resonance-cli
+}
+
+check() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo test --frozen --release --lib --workspace \
+        --exclude resonance-gui --exclude resonance-bridge --exclude resonance-rooms
+}
+
+package() {
+    cd "$srcdir/resonance-${pkgver}"
+    install -Dm0755 target/release/resonance-server "$pkgdir/usr/bin/resonance-server"
+    install -Dm0755 target/release/resonance-cli "$pkgdir/usr/bin/resonance-cli"
+
+    install -Dm0644 "$srcdir/config.toml" \
+        "$pkgdir/etc/resonance/config.toml"
+    install -Dm0644 "$srcdir/resonance-server.service" \
+        "$pkgdir/usr/lib/systemd/system/resonance-server.service"
+    install -Dm0644 "$srcdir/resonance-server.sysusers" \
+        "$pkgdir/usr/lib/sysusers.d/resonance-server.conf"
+
+    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm0644 config.example.toml "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
+}

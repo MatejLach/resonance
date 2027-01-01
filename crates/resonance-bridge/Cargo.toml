@@ -1,0 +1,33 @@
+[package]
+name = "resonance-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Lightweight headless bit-perfect network DAC endpoint daemon for Resonance (Raspberry Pi, Linux, macOS, Windows)."
+
+[[bin]]
+name = "resonance-bridge"
+path = "src/main.rs"
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-audio = { workspace = true }
+resonance-protocol = { workspace = true }
+resonance-renderers = { workspace = true }
+
+tokio = { workspace = true }
+axum = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+local-ip-address = { workspace = true }
+blake3 = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+reqwest = { workspace = true }

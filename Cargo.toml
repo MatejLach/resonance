@@ -1,0 +1,122 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/resonance-core",
+    "crates/resonance-db",
+    "crates/resonance-library",
+    "crates/resonance-audio",
+    "crates/resonance-protocol",
+    "crates/resonance-upnp",
+    "crates/resonance-renderers",
+    "crates/resonance-plugins",
+    "crates/resonance-plugin-sdk",
+    "crates/resonance-bridge",
+    "crates/resonance-rooms",
+    "crates/resonance-playback",
+    "crates/resonance-server",
+    "crates/resonance-client",
+    "crates/resonance-cli",
+    "crates/resonance-gui",
+]
+exclude = ["plugins/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+authors = ["Matej Ľach & contributors"]
+homepage = "https://resonance-player.org"
+repository = "https://github.com/MatejLach/resonance"
+
+[workspace.dependencies]
+# Internal crates
+resonance-core = { path = "crates/resonance-core" }
+resonance-db = { path = "crates/resonance-db" }
+resonance-library = { path = "crates/resonance-library" }
+resonance-audio = { path = "crates/resonance-audio" }
+resonance-protocol = { path = "crates/resonance-protocol" }
+resonance-upnp = { path = "crates/resonance-upnp" }
+resonance-renderers = { path = "crates/resonance-renderers" }
+resonance-plugins = { path = "crates/resonance-plugins" }
+resonance-bridge = { path = "crates/resonance-bridge" }
+resonance-playback = { path = "crates/resonance-playback" }
+resonance-server = { path = "crates/resonance-server" }
+resonance-client = { path = "crates/resonance-client" }
+
+# Async & networking
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = "0.26"
+tokio-rustls = "0.26"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+webpki-roots = "1"
+futures-util = "0.3"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+socket2 = { version = "0.5", features = ["all"] }
+local-ip-address = "0.6"
+url = "2"
+
+# Serialization & config
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+quick-xml = "0.37"
+dirs = "6"
+base64 = "0.22"
+
+# Isolated Plugin Sandbox (pure-Rust WebAssembly VM + .rplugin ZIP packager)
+wasmi = "2.0.6"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "migrate"] }
+
+# Audio & metadata
+lofty = "0.22"
+symphonia = { version = "0.5", features = ["flac", "pcm", "wav", "aiff", "alac", "isomp4", "mp3", "ogg", "vorbis", "aac"] }
+alsa = "0.9"
+
+# Filesystem & hashing
+walkdir = "2"
+notify = "7"
+blake3 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+zenavif = "0.2"
+
+# Observability, errors & CLI
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+
+# GPU-accelerated Desktop GUI (Zed GPUI + Longbridge GPUI Kit)
+gpui-kit = "1.1.0"
+
+# Testing
+tempfile = "3"
+
+# Optimize GPUI / rendering dependencies in dev builds for smooth 120 FPS UI
+[profile.dev.package]
+gpui = { opt-level = 3 }
+gpui-component = { opt-level = 3 }
+gpui-kit = { opt-level = 3 }
+gpui-kit-assets = { opt-level = 3 }
+taffy = { opt-level = 3 }
+ttf-parser = { opt-level = 3 }
+image = { opt-level = 3 }
+zune-jpeg = { opt-level = 3 }
+zenavif = { opt-level = 3 }
+rav1d-safe = { opt-level = 3 }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+strip = "symbols"
+# Keep default panic = "unwind" for plugin sandbox catch_unwind isolation.

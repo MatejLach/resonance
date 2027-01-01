@@ -1,0 +1,36 @@
+# Rust / Cargo build & packaged plugin artifacts
+/target/
+/dist/
+plugins/*/target/
+**/*.rs.bk
+*.pdb
+
+# Arch Linux makepkg build artifacts
+packaging/arch/*/pkg/
+packaging/arch/*/src/
+packaging/arch/*/*.pkg.tar.*
+packaging/arch/*/resonance/
+packaging/arch/*/resonance-*-src.tar.gz
+
+# SQLite databases, WAL/SHM journals, and local runtime state
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local user configuration & cached artwork (keep config.example.toml and packaging defaults tracked)
+/config.toml
+/artwork/
+/data/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.env
+.env.local

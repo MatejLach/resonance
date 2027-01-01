@@ -1,0 +1,48 @@
+id = "org.resonance.dsp.convolution"
+name = "FIR Convolution Engine (Room & Headphone)"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "64-bit host-FFT overlap-add FIR convolution engine for room correction and headphone impulse response (.wav) filters."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 16
+
+[[settings]]
+key = "ir_file"
+label = "Impulse Response (.wav)"
+description = "Upload a mono or stereo PCM/float .wav impulse response (or raw f64 taps, up to 8,192 taps)."
+kind = "file"
+default = ""
+
+[[settings]]
+key = "wet_mix"
+label = "Filter Mix"
+description = "Blend between original dry signal (0%) and convolved impulse response (100%)."
+kind = "number"
+default = 100
+min = 0
+max = 100
+step = 1
+unit = "%"
+
+[[settings]]
+key = "preamp_db"
+label = "Headroom Preamp"
+description = "Digital headroom attenuation before convolution to prevent inter-sample clipping."
+kind = "number"
+default = 0
+min = -24
+max = 0
+step = 0.5
+unit = "dB"

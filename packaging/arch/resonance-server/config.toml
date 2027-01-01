@@ -1,0 +1,31 @@
+# Resonance Headless Server Configuration (/etc/resonance/config.toml)
+# Full reference of every option: /usr/share/doc/resonance-server/config.example.toml
+# Online documentation: https://resonance-player.org/docs/#configuration
+
+[server]
+bind_address = "0.0.0.0"
+port = 8765
+# Optional explicit LAN IP/hostname advertised in stream URLs for UPnP/OpenHome renderers.
+# advertise_host = "192.168.1.50"
+
+# Set to true to allow remote desktop and CLI clients on your LAN to connect to /api/v1/*.
+enable_lan_api = false
+
+# Optional bearer token required for remote control API calls.
+# If you set a secret here, tighten permissions: sudo chgrp audio /etc/resonance/config.toml && sudo chmod 640 /etc/resonance/config.toml
+# auth_token = "replace-with-random-secret"
+
+# Runtime state, SQLite library database, artwork cache, and managed NAS mounts live under /var/lib/resonance/.
+database_path = "/var/lib/resonance/resonance.db"
+artwork_cache_dir = "/var/lib/resonance/artwork"
+mounts_dir = "/var/lib/resonance/mounts"
+
+[library]
+# Local music directories readable by the `resonance` system user.
+# You can also add folders live with: resonance-cli add-folder /path/to/music
+folders = []
+watch_folders = true
+scan_on_startup = true
+
+[plugins]
+plugins_dir = "/var/lib/resonance/plugins"

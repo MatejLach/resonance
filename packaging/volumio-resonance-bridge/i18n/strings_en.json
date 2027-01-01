@@ -1,0 +1,24 @@
+{
+  "RESONANCE_BRIDGE": {
+    "PAGE_TITLE": "Resonance Bridge (RASP)",
+    "SECTION_GENERAL": "Resonance Bridge Configuration",
+    "SECTION_GENERAL_DESC": "Exposes this Volumio player's DAC directly over ALSA for bit-perfect playback and sub-millisecond RASP multi-room synchronization with Resonance Core.",
+    "FRIENDLY_NAME": "Zone Name",
+    "FRIENDLY_NAME_DOC": "Display name advertised to Resonance Core. Leave blank to use Volumio's system player name.",
+    "DIRECT_HW_ONLY": "Bind Active Volumio ALSA DAC Only",
+    "DIRECT_HW_ONLY_DOC": "Recommended. Passes Volumio's currently selected ALSA output card (hw:X,0) directly to resonance-bridge and releases it immediately on Stop so MPD, AirPlay, and Spotify remain available.",
+    "CUSTOM_DEVICE": "Custom ALSA Device Override (Optional)",
+    "CUSTOM_DEVICE_DOC": "Optional explicit ALSA hardware path (for example hw:2,0). Overrides automatic Volumio card detection when non-empty.",
+    "HTTP_PORT": "Bridge HTTP & RASP Clock Port (TCP/UDP)",
+    "HTTP_PORT_DOC": "Port for Bridge discovery/control API (TCP) and RASP binary clock sync (UDP). Default: 8766.",
+    "RASP_PORT": "RASP Binary Audio Stream Port (TCP)",
+    "RASP_PORT_DOC": "Port for sample-indexed RASP PCM transport. Default: 8768.",
+    "ENABLE_MDNS": "Advertise on LAN via mDNS",
+    "ENABLE_MDNS_DOC": "Broadcasts _resonance-bridge._tcp.local. so Resonance Core discovers this player automatically.",
+    "AUTH_TOKEN": "Bearer Auth Token (Optional)",
+    "AUTH_TOKEN_DOC": "Optional shared secret stored in /data/configuration/audio_interface/resonance_bridge/bridge.token (mode 0600). Leave blank on trusted home LANs.",
+    "SAVE": "Save",
+    "SAVE_SUCCESS": "Resonance Bridge settings saved and service restarted.",
+    "SAVE_ERROR": "Failed to save Resonance Bridge settings."
+  }
+}

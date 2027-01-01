@@ -1,0 +1,43 @@
+[package]
+name = "resonance-plugins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Isolated WebAssembly (.rplugin) sandbox runtime, security firewall, DSP/Source/Renderer plugin host for Resonance"
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-db = { workspace = true }
+resonance-audio = { workspace = true }
+resonance-protocol = { workspace = true }
+resonance-renderers = { workspace = true }
+wasmi = { workspace = true }
+wat = "1"
+zip = { workspace = true }
+blake3 = { workspace = true }
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+url = { workspace = true }
+reqwest = { workspace = true }
+socket2 = { workspace = true }
+tokio = { workspace = true }
+tokio-rustls = { workspace = true }
+rustls = { workspace = true }
+rustls-pki-types = { workspace = true }
+webpki-roots = { workspace = true }
+symphonia = { workspace = true }
+sqlx = { workspace = true }
+image = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+tempfile = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }

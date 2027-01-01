@@ -1,0 +1,49 @@
+id = "org.resonance.dsp.tone-eq"
+name = "2-Band Tone & Preamp EQ"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "64-bit Bass/Treble shelving tone control with digital headroom preamp."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 8
+
+[[settings]]
+key = "preamp"
+label = "Preamp Gain"
+description = "Headroom attenuation factor (0.5 = -6 dB, 1.0 = 0 dB unity)."
+kind = "number"
+default = 0.85
+min = 0.25
+max = 1.0
+step = 0.05
+
+[[settings]]
+key = "bass"
+label = "Bass Gain"
+description = "Low-frequency shelf multiplier (1.0 = flat, >1.0 = boost, <1.0 = cut)."
+kind = "number"
+default = 1.0
+min = 0.5
+max = 1.5
+step = 0.05
+
+[[settings]]
+key = "treble"
+label = "Treble Gain"
+description = "High-frequency shelf multiplier (1.0 = flat, >1.0 = boost, <1.0 = cut)."
+kind = "number"
+default = 1.0
+min = 0.5
+max = 1.5
+step = 0.05

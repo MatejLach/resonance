@@ -1,0 +1,60 @@
+id = "org.resonance.renderer.sonos"
+name = "Sonos"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Stream lossless FLAC, ALAC, WAV, and AIFF to Sonos speakers (S2 up to 24-bit/48 kHz, S1 up to 16-bit/48 kHz)."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["renderer_protocol"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = []
+allow_lan = true
+kv_storage = true
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 500000000
+
+[[settings]]
+key = "manual_speakers"
+label = "Manual Sonos Speakers (Optional)"
+description = "Comma-separated IP addresses or URLs (for example 192.168.1.50:1400) when automatic discovery is blocked."
+kind = "string"
+default = ""
+
+[[settings]]
+key = "discovery_timeout_ms"
+label = "Discovery Timeout"
+description = "How long to wait for Sonos speakers on the local network."
+kind = "number"
+min = 400.0
+max = 6000.0
+step = 200.0
+unit = "ms"
+default = 1800.0
+
+[ui]
+title = "Sonos Settings"
+
+[[ui.elements]]
+kind = "text"
+content = "Sonos speakers on your local network are discovered automatically. S2 supports up to 24-bit/48 kHz and S1 up to 16-bit/48 kHz without resampling."
+tone = "info"
+
+[[ui.elements]]
+kind = "section"
+title = "Network Discovery"
+elements = [
+  { kind = "setting", setting_key = "manual_speakers" },
+  { kind = "slider", setting_key = "discovery_timeout_ms" },
+]
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "list_groups", label = "Inspect Sonos Groups", description = "Query native Sonos ZoneGroupTopology from discovered speakers", style = "secondary" },
+]

@@ -1,0 +1,86 @@
+id = "org.resonance.metadata.wikipedia"
+name = "Wikipedia"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Fetches artist and album photo galleries and encyclopedia summaries from Wikipedia and Wikimedia Commons for the Now Playing About screen."
+license = "AGPL-3.0-or-later"
+homepage = "https://resonance-player.org"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["metadata_provider"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = ["*.wikipedia.org", "upload.wikimedia.org", "commons.wikimedia.org"]
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 100000000
+
+[[settings]]
+key = "language"
+label = "Wikipedia Language"
+description = "Wikipedia edition to query for artist and album articles."
+kind = "select"
+default = "en"
+options = [
+  { value = "en", label = "English (en.wikipedia.org)" },
+  { value = "de", label = "Deutsch (de.wikipedia.org)" },
+  { value = "fr", label = "Français (fr.wikipedia.org)" },
+  { value = "es", label = "Español (es.wikipedia.org)" },
+  { value = "it", label = "Italiano (it.wikipedia.org)" },
+  { value = "pt", label = "Português (pt.wikipedia.org)" },
+  { value = "ja", label = "日本語 (ja.wikipedia.org)" },
+  { value = "pl", label = "Polski (pl.wikipedia.org)" },
+  { value = "sk", label = "Slovenčina (sk.wikipedia.org)" },
+  { value = "cs", label = "Čeština (cs.wikipedia.org)" },
+  { value = "nl", label = "Nederlands (nl.wikipedia.org)" },
+  { value = "sv", label = "Svenska (sv.wikipedia.org)" },
+]
+
+[[settings]]
+key = "include_images"
+label = "Include Photo Gallery"
+description = "Fetch artist and album photos from Wikipedia and Wikimedia Commons for the About gallery."
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "include_article"
+label = "Include Wikipedia Summary"
+description = "Show a Wikipedia overview section on the Now Playing About screen."
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "max_images"
+label = "Max Gallery Photos"
+description = "Maximum number of photos to fetch per artist or album (1-8)."
+kind = "number"
+default = 6
+min = 1
+max = 8
+step = 1
+
+[ui]
+title = "Wikipedia & Wikimedia Commons"
+
+[[ui.elements]]
+kind = "section"
+title = "Content & Gallery"
+description = "Configure language, article summaries, and photo gallery limits. All fetched images are validated, re-encoded, and cached separately from your core library database."
+elements = [
+  { kind = "setting", setting_key = "language" },
+  { kind = "setting", setting_key = "include_images" },
+  { kind = "setting", setting_key = "include_article" },
+  { kind = "setting", setting_key = "max_images" },
+]
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "verify_connection", label = "Verify Connection", description = "Check reachability of the selected Wikipedia edition", style = "primary" },
+]

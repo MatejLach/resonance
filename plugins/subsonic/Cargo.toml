@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "resonance-plugin-subsonic"
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Official standalone Subsonic / OpenSubsonic lossless music source plugin for Resonance"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+resonance-plugin-sdk = { path = "../../crates/resonance-plugin-sdk" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

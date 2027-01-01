@@ -1,0 +1,40 @@
+id = "org.resonance.dsp.headphone-crossfeed"
+name = "Headphone Crossfeed (Bauer BS2B)"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Simulates a stereo speaker listening experience on headphones by blending low-pass filtered crossfeed between left and right channels."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 8
+
+[[settings]]
+key = "feed_level"
+label = "Crossfeed Level"
+description = "Amount of low-frequency opposite-channel blend (0.10 = subtle, 0.30 = BS2B standard, 0.45 = strong)."
+kind = "number"
+default = 0.30
+min = 0.05
+max = 0.50
+step = 0.05
+
+[[settings]]
+key = "cutoff_hz"
+label = "Crossover Frequency"
+description = "Low-pass frequency below which interaural head-shadow crossfeed is blended."
+kind = "number"
+default = 700
+min = 400
+max = 1200
+step = 50
+unit = "Hz"

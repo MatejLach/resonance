@@ -1,0 +1,54 @@
+id = "org.resonance.renderer.chromecast"
+name = "Google Cast / Chromecast"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Stream lossless FLAC and WAV up to 24-bit/96 kHz to Chromecast, Nest, and Google Cast receivers."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["renderer_protocol"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = []
+allow_lan = true
+kv_storage = true
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 500000000
+
+[[settings]]
+key = "manual_devices"
+label = "Manual Cast Receivers (Optional)"
+description = "Comma-separated IP addresses or host:port entries (for example 192.168.1.60:8009) when mDNS discovery is blocked."
+kind = "string"
+default = ""
+
+[[settings]]
+key = "discovery_timeout_ms"
+label = "Discovery Timeout"
+description = "How long to wait for Google Cast receivers on the local network."
+kind = "number"
+min = 400.0
+max = 6000.0
+step = 200.0
+unit = "ms"
+default = 1800.0
+
+[ui]
+title = "Google Cast Settings"
+
+[[ui.elements]]
+kind = "text"
+content = "Google Cast receivers on your local network are discovered automatically. Streams lossless FLAC or WAV up to 24-bit/96 kHz without resampling."
+tone = "info"
+
+[[ui.elements]]
+kind = "section"
+title = "Network Discovery"
+elements = [
+  { kind = "setting", setting_key = "manual_devices" },
+  { kind = "slider", setting_key = "discovery_timeout_ms" },
+]

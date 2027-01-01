@@ -1,0 +1,37 @@
+post_install() {
+    cat <<'EOF'
+==> Resonance Headless Server quick start:
+
+  1. Edit the server configuration file:
+       sudo $EDITOR /etc/resonance/config.toml
+
+     (Full option reference: /usr/share/doc/resonance-server/config.example.toml)
+     To allow remote desktop or CLI clients on your LAN to connect, set
+     `enable_lan_api = true` (and optionally `auth_token`) under `[server]`.
+     Runtime data (SQLite DB, artwork cache, plugins) is stored in /var/lib/resonance/.
+     Make sure the `resonance` user can read your music directory.
+
+  2. Enable and start the systemd service:
+       sudo systemctl enable --now resonance-server.service
+
+  3. Point the server to your music collection and scan it:
+       resonance-cli status
+       resonance-cli add-folder /path/to/music
+       resonance-cli scan
+       resonance-cli discover && resonance-cli devices
+
+     (If `auth_token` is set, export RESONANCE_AUTH_TOKEN or pass --token-file.)
+
+  Documentation:
+    https://resonance-player.org/docs/#arch-linux
+    https://resonance-player.org/docs/#configuration
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> Restart the service after upgrading:
+      sudo systemctl restart resonance-server.service
+    Docs: https://resonance-player.org/docs/#arch-linux
+EOF
+}

@@ -1,0 +1,87 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/build-site.mjs'
+      - 'scripts/install.sh'
+      - 'scripts/install.ps1'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy Website
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site template & generator from main
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve latest published release tag and version-locked docs
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""' || true)
+          if [ -n "$LATEST_TAG" ]; then
+            echo "Found latest published release: ${LATEST_TAG}"
+            mkdir -p dist
+            if gh release download "$LATEST_TAG" -p "release-manifest.json" -D dist --clobber; then
+              echo "manifest=dist/release-manifest.json" >> "$GITHUB_OUTPUT"
+            fi
+            # Overlay docs, OpenAPI specs, config.example.toml, and packaging docs from that exact release tag
+            # so User Docs and Developer Portal always match the downloadable release version.
+            git fetch --tags --force
+            git checkout "$LATEST_TAG" -- \
+              docs/ \
+              config.example.toml \
+              plugins/README.md \
+              packaging/arch/README.md \
+              packaging/volumio-resonance-bridge/README.md \
+              README.md \
+              Cargo.toml
+            echo "tag=${LATEST_TAG}" >> "$GITHUB_OUTPUT"
+          else
+            echo "No published release found yet; building preview from main."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build static website
+        env:
+          RELEASE_MANIFEST: ${{ steps.rel.outputs.manifest }}
+          RELEASE_TAG: ${{ steps.rel.outputs.tag }}
+          PAGES_CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+        run: node scripts/build-site.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

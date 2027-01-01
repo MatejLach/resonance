@@ -1,0 +1,15 @@
+post_install() {
+    cat <<'EOF'
+==> Resonance Remote Client quick start:
+
+  - Launch `resonance --connect http://<server-ip>:8765` or configure your
+    server address under Settings -> Server -> Server Connection.
+  - For direct local ALSA hw:X,Y DAC playback from this client, add your user
+    to the `audio` group and log back in:
+      sudo usermod -aG audio "$USER"
+
+  Documentation:
+    https://resonance-player.org/docs/#arch-linux
+    https://resonance-player.org/docs/#installation
+EOF
+}

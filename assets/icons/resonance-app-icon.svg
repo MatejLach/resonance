@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="res-main-grad" x1="125" y1="360" x2="385" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="45%" stop-color="#3B82F6"/>
+      <stop offset="80%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="res-amber-grad" x1="275" y1="128" x2="365" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="res-accent-grad" x1="386" y1="43" x2="412" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-tile">
+    <rect x="24" y="24" width="464" height="464" rx="106" ry="106" fill="#0B0E14"/>
+  </g>
+  <g id="emblem" transform="translate(256, 256) scale(1.16) translate(-256, -256)">
+    <g id="layer-echo-r" fill="none" stroke-linejoin="miter" stroke-miterlimit="6">
+      <path d="M 138.00 126.00 L 246.00 126.00 A 84.00 84.00 0 0 1 308.42 266.21 L 409.14 390.00 L 321.46 390.00 L 243.36 294.00 L 226.00 294.00 L 226.00 390.00 L 138.00 390.00 Z" stroke="#5B86B8" stroke-width="2.0" opacity="0.14"/>
+      <path d="M 151.00 139.00 L 246.00 139.00 A 71.00 71.00 0 0 1 298.76 257.51 L 395.98 377.00 L 327.65 377.00 L 249.55 281.00 L 213.00 281.00 L 213.00 377.00 L 151.00 377.00 Z" stroke="#5B86B8" stroke-width="2.2" opacity="0.26"/>
+      <path d="M 213.00 197.00 L 246.00 197.00 A 13.00 13.00 0 0 1 246.00 223.00 L 213.00 223.00 Z" stroke="#5B86B8" stroke-width="2.2" opacity="0.26"/>
+      <path d="M 164.00 152.00 L 246.00 152.00 A 58.00 58.00 0 0 1 289.10 248.81 L 382.82 364.00 L 333.83 364.00 L 255.73 268.00 L 200.00 268.00 L 200.00 364.00 L 164.00 364.00 Z" stroke="#5B86B8" stroke-width="2.6" opacity="0.42"/>
+      <path d="M 200.00 184.00 L 246.00 184.00 A 26.00 26.00 0 0 1 246.00 236.00 L 200.00 236.00 Z" stroke="#5B86B8" stroke-width="2.6" opacity="0.42"/>
+    </g>
+    <g id="layer-modular-ring" fill="none" stroke="url(#res-main-grad)" stroke-linecap="butt">
+      <path d="M 134.35 237.82 A 123.00 123.00 0 0 1 155.86 184.57" stroke-width="5.2"/>
+      <path d="M 150.18 240.18 A 107.00 107.00 0 0 1 168.89 193.86" stroke-width="5.2"/>
+      <path d="M 184.57 155.86 A 123.00 123.00 0 0 1 235.70 134.69" stroke-width="5.2"/>
+      <path d="M 193.86 168.89 A 107.00 107.00 0 0 1 238.34 150.47" stroke-width="5.2"/>
+      <path d="M 155.86 327.43 A 123.00 123.00 0 0 1 134.35 274.18" stroke-width="5.2"/>
+      <path d="M 168.89 318.14 A 107.00 107.00 0 0 1 150.18 271.82" stroke-width="5.2"/>
+      <path d="M 235.70 377.31 A 123.00 123.00 0 0 1 184.57 356.14" stroke-width="5.2"/>
+      <path d="M 238.34 361.53 A 107.00 107.00 0 0 1 193.86 343.11" stroke-width="5.2"/>
+      <path d="M 327.43 356.14 A 123.00 123.00 0 0 1 276.30 377.31" stroke-width="5.2"/>
+      <path d="M 318.14 343.11 A 107.00 107.00 0 0 1 273.66 361.53" stroke-width="5.2"/>
+      <path d="M 368.80 305.05 A 123.00 123.00 0 0 1 356.14 327.43" stroke-width="5.2"/>
+      <path d="M 354.13 298.67 A 107.00 107.00 0 0 1 343.11 318.14" stroke-width="5.2"/>
+      <circle cx="256.00" cy="141.00" r="10.50" stroke-width="5.6"/>
+      <circle cx="174.68" cy="174.68" r="10.50" stroke-width="5.6"/>
+      <circle cx="174.68" cy="337.32" r="10.50" stroke-width="5.6"/>
+      <circle cx="256.00" cy="371.00" r="10.50" stroke-width="5.6"/>
+      <circle cx="337.32" cy="337.32" r="10.50" stroke-width="5.6"/>
+    </g>
+    <g id="layer-amber-module">
+      <path d="M 287.45 129.86 A 130.00 130.00 0 0 1 363.77 183.30 L 355.84 188.66 A 120.43 120.43 0 0 0 348.25 178.59 L 340.70 184.93 A 110.57 110.57 0 0 1 347.67 194.17 L 339.73 199.52 A 101.00 101.00 0 0 0 280.43 158.00 L 282.75 148.71 A 110.57 110.57 0 0 1 293.82 152.10 L 297.19 142.83 A 120.43 120.43 0 0 0 285.13 139.15 Z" fill="url(#res-amber-grad)"/>
+    </g>
+    <g id="layer-waveform-and-endpoints" fill="none" stroke="url(#res-main-grad)" stroke-linejoin="bevel" stroke-linecap="butt">
+      <path d="M 118.00 256.00 L 191.00 256.00 L 209.00 216.00 L 229.00 298.00 L 253.00 183.00 L 279.00 321.00 L 297.00 224.00 L 311.00 256.00 L 336.00 256.00" stroke-width="9.4"/>
+      <path d="M 336.00 256.00 L 362.56 232.84" stroke-width="8.8" stroke-linecap="round"/>
+      <path d="M 336.00 256.00 L 362.56 279.16" stroke-width="8.8" stroke-linecap="round"/>
+      <circle cx="375.00" cy="222.00" r="16.50" stroke-width="8.2"/>
+      <circle cx="375.00" cy="290.00" r="16.50" stroke-width="8.2"/>
+    </g>
+  </g>
+</svg>

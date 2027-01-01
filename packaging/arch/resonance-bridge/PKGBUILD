@@ -1,0 +1,62 @@
+# Maintainer: Matej Lach <me@matej-lach.me>
+pkgname=resonance-bridge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Lightweight headless bit-perfect network DAC endpoint daemon for Resonance (zero GUI or SQLite deps)'
+arch=('x86_64' 'aarch64')
+url='https://resonance-player.org'
+license=('AGPL-3.0-or-later')
+install=resonance-bridge.install
+depends=('alsa-lib' 'gcc-libs' 'glibc')
+makedepends=('cargo' 'clang' 'pkgconf')
+options=('!lto' '!debug')
+source=(
+    "https://github.com/MatejLach/resonance/releases/download/v${pkgver}/resonance-v${pkgver}-src.tar.gz"
+    'resonance-bridge-user.service'
+    'resonance-bridge.service'
+)
+sha256sums=(
+    'SKIP'
+    'cb38eb24107e7cc56be9d6bb5cb607fcd426ebee71d6bb7eeae62f073f7118fd'
+    '5bc74993b28d8242f3e0dad151b0239397e63ff83e012f3266e179d6acb03de5'
+)
+
+prepare() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo build --frozen --release -p resonance-bridge
+}
+
+check() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo test --frozen --release --lib -p resonance-bridge
+}
+
+package() {
+    cd "$srcdir/resonance-${pkgver}"
+    install -Dm0755 target/release/resonance-bridge "$pkgdir/usr/bin/resonance-bridge"
+
+    install -Dm0644 "$srcdir/resonance-bridge-user.service" \
+        "$pkgdir/usr/lib/systemd/user/resonance-bridge.service"
+    install -Dm0644 "$srcdir/resonance-bridge.service" \
+        "$pkgdir/usr/lib/systemd/system/resonance-bridge.service"
+
+    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm0644 docs/BRIDGE.md "$pkgdir/usr/share/doc/$pkgname/BRIDGE.md"
+}

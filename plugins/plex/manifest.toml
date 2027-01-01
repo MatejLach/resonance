@@ -1,0 +1,82 @@
+id = "org.resonance.source.plex"
+name = "Plex Media Server"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Stream lossless music directly from Plex Media Server using Plex PIN sign-in."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["music_source"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = ["plex.tv", "*.plex.tv", "*.plex.direct"]
+allow_lan = true
+kv_storage = true
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 500000000
+
+[[settings]]
+key = "server_url"
+label = "Plex Server URL (Auto-Discovered or Manual)"
+description = "URL of your Plex Media Server (e.g. http://192.168.1.50:32400). Leave empty to auto-discover after Plex PIN sign-in."
+kind = "string"
+default = ""
+
+[[settings]]
+key = "verify_tls"
+label = "Verify HTTPS Certificates"
+description = "Verify that HTTPS certificates for your Plex server are signed by a trusted CA. Turn off only for self-signed certificates."
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "library_section"
+label = "Music Library Section Key (Optional)"
+description = "Numeric Plex Music library section key (e.g. 2). Leave empty to auto-detect your Music library."
+kind = "string"
+default = ""
+
+[[settings]]
+key = "lossless_only"
+label = "Lossless Files Only"
+description = "When enabled, only lossless formats (FLAC, ALAC, WAV, AIFF, DSD, WavPack) are imported."
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "plex_auth_base"
+label = "Plex Account Service URL (Advanced)"
+description = "Leave empty to use official https://plex.tv authentication."
+kind = "string"
+default = ""
+
+[ui]
+title = "Plex Account Sign-In & Library"
+
+[[ui.elements]]
+kind = "text"
+content = "Click Start Plex Sign-In to receive a short code, approve it at https://plex.tv/link, then click Complete Plex Sign-In. Resonance will automatically discover your Plex Media Server."
+tone = "info"
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "plex_pin_start", label = "Start Plex Sign-In", description = "Generate an official plex.tv/link sign-in code", style = "primary" },
+  { id = "plex_pin_complete", label = "Complete Plex Sign-In", description = "Finish sign-in after approving the code at plex.tv/link and discover your Plex server", style = "primary" },
+  { id = "discover_servers", label = "Discover Servers", description = "Refresh available Plex Media Servers linked to your account", style = "secondary" },
+  { id = "sign_out", label = "Sign Out", description = "Clear the saved Plex session", style = "danger" },
+]
+
+[[ui.elements]]
+kind = "section"
+title = "Server & Library Options"
+elements = [
+  { kind = "setting", setting_key = "server_url" },
+  { kind = "setting", setting_key = "verify_tls" },
+  { kind = "setting", setting_key = "library_section" },
+  { kind = "setting", setting_key = "lossless_only" },
+]

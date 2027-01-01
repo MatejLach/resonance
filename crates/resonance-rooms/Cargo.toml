@@ -1,0 +1,46 @@
+[package]
+name = "resonance-rooms"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Standalone P2P collaborative playlist rooms companion daemon for Resonance using iroh QUIC transport."
+
+[[bin]]
+name = "resonance-rooms"
+path = "src/main.rs"
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-client = { workspace = true }
+
+iroh = "1.7"
+noq = { version = "1.7", default-features = false, features = ["ring-ml-kem"] }
+rustls = { workspace = true }
+chacha20poly1305 = "0.10"
+data-encoding = "2"
+
+tokio = { workspace = true }
+axum = { workspace = true }
+tower-http = { workspace = true }
+reqwest = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+base64 = { workspace = true }
+blake3 = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+dirs = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+resonance-server = { workspace = true }
+resonance-db = { workspace = true }
+tempfile = { workspace = true }

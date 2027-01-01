@@ -1,0 +1,23 @@
+[package]
+name = "resonance-upnp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-protocol = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }
+quick-xml = { workspace = true }
+socket2 = { workspace = true }
+local-ip-address = { workspace = true }
+url = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }

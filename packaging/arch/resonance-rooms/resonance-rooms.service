@@ -1,0 +1,23 @@
+[Unit]
+Description=Resonance Rooms Headless Collaborative Playlists Companion
+Documentation=https://resonance-player.org https://github.com/MatejLach/resonance/blob/main/docs/ROOMS.md
+After=network-online.target resonance-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=resonance-rooms
+StateDirectoryMode=0700
+EnvironmentFile=-/etc/resonance/rooms.env
+ExecStart=/usr/bin/resonance-rooms serve --server http://127.0.0.1:8765 --bind 127.0.0.1 --port 8767 --data-dir /var/lib/resonance-rooms
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

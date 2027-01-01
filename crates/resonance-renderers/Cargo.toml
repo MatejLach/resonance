@@ -1,0 +1,27 @@
+[package]
+name = "resonance-renderers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+description = "Open lossless network playback protocols for Resonance: SlimProto (Squeezelite), MPD Direct, Resonance Bridge & RASP client, and pure-Rust mDNS/DNS-SD."
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-protocol = { workspace = true }
+
+tokio = { workspace = true }
+async-trait = { workspace = true }
+reqwest = { workspace = true }
+socket2 = { workspace = true }
+local-ip-address = { workspace = true }
+url = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+axum = { workspace = true }

@@ -1,0 +1,14 @@
+[Unit]
+Description=Resonance Bridge Network DAC Endpoint
+Documentation=https://resonance-player.org https://github.com/MatejLach/resonance
+After=sound.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/resonance/bridge.env
+ExecStart=/usr/bin/resonance-bridge --bind 0.0.0.0 --port 8766
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

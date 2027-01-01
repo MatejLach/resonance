@@ -1,0 +1,626 @@
+id = "org.resonance.dsp.parametric-eq"
+name = "10-Band Parametric Equalizer"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "64-bit 10-band parametric EQ with interactive frequency-response curve, 6 filter shapes, auto headroom, and AutoEQ/REW preset import."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 16
+
+[[settings]]
+key = "preamp_db"
+label = "Headroom Preamp"
+description = "Master gain applied before the EQ bands to prevent digital clipping when boosting."
+kind = "number"
+default = 0.0
+min = -24.0
+max = 12.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b1_enabled"
+label = "Band 1 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b1_type"
+label = "Band 1 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b1_freq"
+label = "Band 1 Frequency"
+kind = "number"
+default = 32.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b1_gain"
+label = "Band 1 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b1_q"
+label = "Band 1 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b2_enabled"
+label = "Band 2 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b2_type"
+label = "Band 2 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b2_freq"
+label = "Band 2 Frequency"
+kind = "number"
+default = 64.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b2_gain"
+label = "Band 2 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b2_q"
+label = "Band 2 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b3_enabled"
+label = "Band 3 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b3_type"
+label = "Band 3 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b3_freq"
+label = "Band 3 Frequency"
+kind = "number"
+default = 125.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b3_gain"
+label = "Band 3 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b3_q"
+label = "Band 3 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b4_enabled"
+label = "Band 4 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b4_type"
+label = "Band 4 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b4_freq"
+label = "Band 4 Frequency"
+kind = "number"
+default = 250.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b4_gain"
+label = "Band 4 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b4_q"
+label = "Band 4 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b5_enabled"
+label = "Band 5 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b5_type"
+label = "Band 5 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b5_freq"
+label = "Band 5 Frequency"
+kind = "number"
+default = 500.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b5_gain"
+label = "Band 5 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b5_q"
+label = "Band 5 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b6_enabled"
+label = "Band 6 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b6_type"
+label = "Band 6 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b6_freq"
+label = "Band 6 Frequency"
+kind = "number"
+default = 1000.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b6_gain"
+label = "Band 6 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b6_q"
+label = "Band 6 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b7_enabled"
+label = "Band 7 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b7_type"
+label = "Band 7 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b7_freq"
+label = "Band 7 Frequency"
+kind = "number"
+default = 2000.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b7_gain"
+label = "Band 7 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b7_q"
+label = "Band 7 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b8_enabled"
+label = "Band 8 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b8_type"
+label = "Band 8 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b8_freq"
+label = "Band 8 Frequency"
+kind = "number"
+default = 4000.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b8_gain"
+label = "Band 8 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b8_q"
+label = "Band 8 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b9_enabled"
+label = "Band 9 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b9_type"
+label = "Band 9 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b9_freq"
+label = "Band 9 Frequency"
+kind = "number"
+default = 8000.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b9_gain"
+label = "Band 9 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b9_q"
+label = "Band 9 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[[settings]]
+key = "b10_enabled"
+label = "Band 10 Enabled"
+kind = "boolean"
+default = true
+
+[[settings]]
+key = "b10_type"
+label = "Band 10 Type"
+kind = "select"
+default = "peaking"
+options = [
+  { value = "peaking", label = "Peak" },
+  { value = "low_shelf", label = "Low Shelf" },
+  { value = "high_shelf", label = "High Shelf" },
+  { value = "low_pass", label = "Low Pass" },
+  { value = "high_pass", label = "High Pass" },
+  { value = "notch", label = "Notch" },
+]
+
+[[settings]]
+key = "b10_freq"
+label = "Band 10 Frequency"
+kind = "number"
+default = 16000.0
+min = 20.0
+max = 20000.0
+step = 1.0
+unit = "Hz"
+scale = "logarithmic"
+
+[[settings]]
+key = "b10_gain"
+label = "Band 10 Gain"
+kind = "number"
+default = 0.0
+min = -18.0
+max = 18.0
+step = 0.1
+unit = "dB"
+scale = "linear"
+
+[[settings]]
+key = "b10_q"
+label = "Band 10 Q"
+kind = "number"
+default = 1.41
+min = 0.2
+max = 12.0
+step = 0.05
+unit = "Q"
+scale = "logarithmic"
+
+[ui]
+title = "10-Band Parametric Equalizer"
+
+[[ui.elements]]
+kind = "curve_plot"
+id = "eq_response"
+label = "Frequency Response"
+x_min = 20.0
+x_max = 20000.0
+x_unit = "Hz"
+x_log = true
+y_min = -20.0
+y_max = 20.0
+y_unit = "dB"
+height_px = 230
+show_zero_line = true
+handles = [
+  { id = "b1", label = "1", color = "#F43F5E", x_key = "b1_freq", y_key = "b1_gain", z_key = "b1_q", enabled_key = "b1_enabled" },
+  { id = "b2", label = "2", color = "#FB7185", x_key = "b2_freq", y_key = "b2_gain", z_key = "b2_q", enabled_key = "b2_enabled" },
+  { id = "b3", label = "3", color = "#F97316", x_key = "b3_freq", y_key = "b3_gain", z_key = "b3_q", enabled_key = "b3_enabled" },
+  { id = "b4", label = "4", color = "#F59E0B", x_key = "b4_freq", y_key = "b4_gain", z_key = "b4_q", enabled_key = "b4_enabled" },
+  { id = "b5", label = "5", color = "#EAB308", x_key = "b5_freq", y_key = "b5_gain", z_key = "b5_q", enabled_key = "b5_enabled" },
+  { id = "b6", label = "6", color = "#22C55E", x_key = "b6_freq", y_key = "b6_gain", z_key = "b6_q", enabled_key = "b6_enabled" },
+  { id = "b7", label = "7", color = "#14B8A6", x_key = "b7_freq", y_key = "b7_gain", z_key = "b7_q", enabled_key = "b7_enabled" },
+  { id = "b8", label = "8", color = "#38BDF8", x_key = "b8_freq", y_key = "b8_gain", z_key = "b8_q", enabled_key = "b8_enabled" },
+  { id = "b9", label = "9", color = "#6366F1", x_key = "b9_freq", y_key = "b9_gain", z_key = "b9_q", enabled_key = "b9_enabled" },
+  { id = "b10", label = "10", color = "#A855F7", x_key = "b10_freq", y_key = "b10_gain", z_key = "b10_q", enabled_key = "b10_enabled" },
+]
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "auto_headroom", label = "Auto Headroom", description = "Set preamp automatically so peak boost stays below 0 dBFS", style = "primary" },
+  { id = "flatten", label = "Flatten All", description = "Reset all 10 bands and preamp to 0 dB", style = "secondary" },
+  { id = "import_autoeq", label = "Import AutoEQ / REW", description = "Parse Equalizer APO / AutoEQ / REW filter text", style = "secondary", accepts_text_input = true, input_placeholder = "Paste AutoEQ / REW lines (e.g. Preamp: -6.0 dB / Filter 1: ON PK Fc 105 Hz Gain 5.5 dB Q 0.71)" },
+]
+
+[[ui.elements]]
+kind = "slider"
+setting_key = "preamp_db"
+
+[[ui.elements]]
+kind = "table"
+title = "Parametric Bands"
+columns = [
+  { label = "Band", width_weight = 0.7 },
+  { label = "On", width_weight = 0.6 },
+  { label = "Type", width_weight = 1.6 },
+  { label = "Frequency", width_weight = 1.6 },
+  { label = "Gain", width_weight = 1.5 },
+  { label = "Q", width_weight = 1.3 },
+]
+rows = [
+  { label = "1", color = "#F43F5E", setting_keys = ["b1_enabled", "b1_type", "b1_freq", "b1_gain", "b1_q"] },
+  { label = "2", color = "#FB7185", setting_keys = ["b2_enabled", "b2_type", "b2_freq", "b2_gain", "b2_q"] },
+  { label = "3", color = "#F97316", setting_keys = ["b3_enabled", "b3_type", "b3_freq", "b3_gain", "b3_q"] },
+  { label = "4", color = "#F59E0B", setting_keys = ["b4_enabled", "b4_type", "b4_freq", "b4_gain", "b4_q"] },
+  { label = "5", color = "#EAB308", setting_keys = ["b5_enabled", "b5_type", "b5_freq", "b5_gain", "b5_q"] },
+  { label = "6", color = "#22C55E", setting_keys = ["b6_enabled", "b6_type", "b6_freq", "b6_gain", "b6_q"] },
+  { label = "7", color = "#14B8A6", setting_keys = ["b7_enabled", "b7_type", "b7_freq", "b7_gain", "b7_q"] },
+  { label = "8", color = "#38BDF8", setting_keys = ["b8_enabled", "b8_type", "b8_freq", "b8_gain", "b8_q"] },
+  { label = "9", color = "#6366F1", setting_keys = ["b9_enabled", "b9_type", "b9_freq", "b9_gain", "b9_q"] },
+  { label = "10", color = "#A855F7", setting_keys = ["b10_enabled", "b10_type", "b10_freq", "b10_gain", "b10_q"] },
+]

@@ -1,0 +1,27 @@
+[package]
+name = "resonance-playback"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-audio = { workspace = true }
+resonance-protocol = { workspace = true }
+resonance-upnp = { workspace = true }
+resonance-renderers = { workspace = true }
+async-trait = { workspace = true }
+futures-util = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }
+url = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+resonance-bridge = { path = "../resonance-bridge" }
+tempfile = { workspace = true }

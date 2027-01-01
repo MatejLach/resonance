@@ -1,0 +1,94 @@
+# Maintainer: Matej Lach <me@matej-lach.me>
+pkgname=resonance
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='All-in-One audiophile (bit-perfect by default) music player, streamer-aware music server, library manager, GPU desktop client, and CLI'
+arch=('x86_64' 'aarch64')
+url='https://resonance-player.org'
+license=('AGPL-3.0-or-later')
+install=resonance.install
+depends=(
+    'alsa-lib'
+    'fontconfig'
+    'gcc-libs'
+    'glibc'
+    'libx11'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'sqlite'
+    'vulkan-icd-loader'
+    'wayland'
+    'zstd'
+)
+makedepends=(
+    'cargo'
+    'clang'
+    'pkgconf'
+    'vulkan-headers'
+    'wayland-protocols'
+)
+optdepends=(
+    'vulkan-driver: GPU Vulkan driver required for GPUI hardware rendering'
+    'cifs-utils: mount SMB/CIFS NAS music shares (guest and authenticated)'
+    'nfs-utils: mount NFS NAS music shares (sec=sys and Kerberos)'
+    'polkit: administrator authentication prompt for mounting NAS shares from the desktop app'
+)
+provides=('resonance-gui' 'resonance-server')
+conflicts=('resonance-gui' 'resonance-server')
+options=('!lto' '!debug')
+source=(
+    "https://github.com/MatejLach/resonance/releases/download/v${pkgver}/resonance-v${pkgver}-src.tar.gz"
+    'resonance.desktop'
+    'resonance-server.service'
+)
+sha256sums=(
+    'SKIP'
+    'ca32df97ad95232fc517a1eb5029be58518459641eab15f9a05dc3903d37126d'
+    '65b3eac3cc6f0705c4bfc56a4b51fe45ab731b8ad96e41f5c3c705ddbb5d706b'
+)
+
+prepare() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo build --frozen --release -p resonance-gui -p resonance-server -p resonance-cli
+}
+
+check() {
+    cd "$srcdir/resonance-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    export CFLAGS="${CFLAGS:+$CFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS:+$CXXFLAGS }-ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
+    cargo test --frozen --release --lib --workspace \
+        --exclude resonance-gui --exclude resonance-bridge --exclude resonance-rooms
+}
+
+package() {
+    cd "$srcdir/resonance-${pkgver}"
+    install -Dm0755 target/release/resonance "$pkgdir/usr/bin/resonance"
+    install -Dm0755 target/release/resonance-server "$pkgdir/usr/bin/resonance-server"
+    install -Dm0755 target/release/resonance-cli "$pkgdir/usr/bin/resonance-cli"
+
+    install -Dm0644 "$srcdir/resonance.desktop" \
+        "$pkgdir/usr/share/applications/resonance.desktop"
+    install -Dm0644 assets/icons/resonance-app-icon.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/resonance.svg"
+    install -Dm0644 "$srcdir/resonance-server.service" \
+        "$pkgdir/usr/lib/systemd/user/resonance-server.service"
+
+    install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm0644 config.example.toml "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
+}

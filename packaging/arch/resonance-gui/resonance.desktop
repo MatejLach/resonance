@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Resonance (Remote Client)
+GenericName=Lossless Music Client
+Comment=GPU-accelerated remote desktop client for a Resonance server
+Exec=resonance
+Icon=resonance
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=music;flac;alac;lossless;audiophile;dac;upnp;dlna;openhome;remote;
+StartupWMClass=resonance

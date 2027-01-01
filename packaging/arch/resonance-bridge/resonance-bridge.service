@@ -1,0 +1,22 @@
+[Unit]
+Description=Resonance Bridge Headless Network DAC Endpoint
+Documentation=https://resonance-player.org https://github.com/MatejLach/resonance
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=audio
+EnvironmentFile=-/etc/resonance/bridge.env
+ExecStart=/usr/bin/resonance-bridge --bind 0.0.0.0 --port 8766 --rasp-port 8768
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

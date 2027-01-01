@@ -1,0 +1,71 @@
+id = "org.resonance.discover.mastodon"
+name = "Mastodon Music Discovery"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "Surfaces #NowPlaying and #MusicDiscovery recommendations from any public or authenticated Mastodon / Fediverse instance on the Discover screen."
+license = "AGPL-3.0-or-later"
+homepage = "https://resonance-player.org"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["discover_provider"]
+affects_bit_perfect = false
+
+[permissions]
+allowed_hosts = ["mastodon.social"]
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 32
+max_fuel_per_call = 100000000
+
+[[settings]]
+key = "server_url"
+label = "Mastodon Instance URL"
+description = "Base HTTPS URL of any Mastodon or compatible Fediverse instance (for example https://mastodon.social or https://fosstodon.org)."
+kind = "string"
+default = "https://mastodon.social"
+
+[[settings]]
+key = "hashtags"
+label = "Hashtags"
+description = "Comma-separated hashtags (without #) to pull music recommendations from."
+kind = "string"
+default = "NowPlaying,MusicDiscovery"
+
+[[settings]]
+key = "access_token"
+label = "Access Token (Optional)"
+description = "Only required if your chosen instance restricts public hashtag timelines to signed-in accounts."
+kind = "secret"
+
+[[settings]]
+key = "max_items"
+label = "Max Recommendations"
+description = "Maximum number of recommendations to include in the Mastodon Discover shelf (4-24)."
+kind = "number"
+default = 12
+min = 4
+max = 24
+step = 1
+
+[ui]
+title = "Mastodon Music Discovery"
+
+[[ui.elements]]
+kind = "section"
+title = "Fediverse Instance & Hashtags"
+description = "Reads recent hashtag posts from the configured instance and highlights artists or tracks already in your library. All text is sanitized and responses are cached for 15 minutes."
+elements = [
+  { kind = "setting", setting_key = "server_url" },
+  { kind = "setting", setting_key = "hashtags" },
+  { kind = "setting", setting_key = "access_token" },
+  { kind = "setting", setting_key = "max_items" },
+]
+
+[[ui.elements]]
+kind = "action_bar"
+actions = [
+  { id = "verify_connection", label = "Verify Instance", description = "Check reachability of the configured Mastodon instance", style = "primary" },
+]

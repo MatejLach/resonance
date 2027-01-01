@@ -1,0 +1,14 @@
+[Unit]
+Description=Resonance Rooms Collaborative Playlists Companion
+Documentation=https://resonance-player.org https://github.com/MatejLach/resonance/blob/main/docs/ROOMS.md
+After=resonance-server.service
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/resonance/rooms.env
+ExecStart=/usr/bin/resonance-rooms serve --server http://127.0.0.1:8765 --bind 127.0.0.1 --port 8767
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

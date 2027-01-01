@@ -1,0 +1,32 @@
+name: Arch Packaging Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/**'
+      - 'scripts/update-pkgbuild-sums.sh'
+      - '.github/workflows/packaging.yml'
+  pull_request:
+    paths:
+      - 'packaging/**'
+      - 'scripts/update-pkgbuild-sums.sh'
+      - '.github/workflows/packaging.yml'
+  workflow_dispatch:
+
+jobs:
+  pkgbuild-check:
+    name: Verify PKGBUILD checksums & syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check PKGBUILD and .install shell syntax
+        run: |
+          for f in packaging/arch/*/PKGBUILD packaging/arch/*/*.install; do
+            echo "Syntax checking $f..."
+            bash -n "$f"
+          done
+
+      - name: Verify PKGBUILD sha256sums are up to date
+        run: ./scripts/update-pkgbuild-sums.sh --check

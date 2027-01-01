@@ -1,0 +1,46 @@
+[package]
+name = "resonance-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "resonance"
+path = "src/main.rs"
+
+[features]
+# Default enables All-in-One mode (embeds resonance-server in-process).
+# Build with `--no-default-features` for GUI-only Remote Client mode:
+# connects to a remote resonance-server over LAN while STILL supporting direct
+# bit-perfect playback to DACs attached to this client machine via resonance-audio (ALSA).
+default = ["embedded-server"]
+embedded-server = ["dep:resonance-server"]
+
+[dependencies]
+resonance-core = { workspace = true }
+resonance-audio = { workspace = true }
+resonance-bridge = { workspace = true }
+resonance-client = { workspace = true }
+resonance-server = { workspace = true, optional = true }
+gpui-kit = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+dirs = { workspace = true }
+local-ip-address = { workspace = true }
+url = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

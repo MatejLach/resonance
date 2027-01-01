@@ -1,0 +1,48 @@
+id = "org.resonance.dsp.software-volume"
+name = "Software Volume & Balance"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "64-bit floating-point software volume, mute, and stereo balance (disables bit-perfect pass-through while enabled)."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 8
+
+[[settings]]
+key = "volume"
+label = "Volume"
+description = "Software output level (100% = unity 0 dB, 0% = silence)."
+kind = "number"
+default = 80
+min = 0
+max = 100
+step = 1
+unit = "%"
+
+[[settings]]
+key = "muted"
+label = "Mute"
+description = "Silence audio output in software."
+kind = "boolean"
+default = false
+
+[[settings]]
+key = "balance"
+label = "Stereo Balance"
+description = "Negative favors Left channel, positive favors Right channel."
+kind = "number"
+default = 0
+min = -100
+max = 100
+step = 1
+unit = "%"

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "now-playing",
+    "label": "Now Playing",
+    "file": "now-playing.webp",
+    "title": "Now Playing & Horizon VU Meters",
+    "caption": "Full-bleed album-art backdrops, Cover/About/Lyrics views, and live PCM-driven VU meters and visualizers."
+  },
+  {
+    "id": "lyrics",
+    "label": "Synced Lyrics",
+    "file": "lyrics.webp",
+    "title": "Time-Synchronized Lyrics & Ambient Stage",
+    "caption": "Line-synced LRC playback from embedded tags, sidecar files, opt-in LRCLIB, or metadata plugins, shown in the Cyberpunk Neon theme."
+  },
+  {
+    "id": "library",
+    "label": "Search & Multi-Zone",
+    "file": "library.webp",
+    "title": "Instant Search & Synchronized Multi-Zone Playback",
+    "caption": "Full-text search across artists, albums, and tracks with bit-depth/sample-rate badges, lossless Focus filters, and sub-millisecond RASP + Sonos native hardware-synced zone groups."
+  },
+  {
+    "id": "devices",
+    "label": "Streamers & Zones",
+    "file": "devices.webp",
+    "title": "DAC, Bridge & Streamer Discovery",
+    "caption": "Auto-discovers exclusive local DACs, Resonance Bridge (RASP), OpenHome, UPnP/DLNA, MPD, SlimProto, plus Sonos, Cast, and AirPlay plugins with per-zone fixed output protection."
+  },
+  {
+    "id": "dsp-plugins",
+    "label": "DSP & Parametric EQ",
+    "file": "dsp-plugins.webp",
+    "title": "Sandboxed Audio DSP & 10-Band Parametric EQ",
+    "caption": "Optional 64-bit WebAssembly DSP plugins — including interactive 10-band parametric EQ with AutoEQ/REW import and Bauer BS2B headphone crossfeed — shown in the Daylight Hi-Fi Paper light theme."
+  },
+  {
+    "id": "theme-studio",
+    "label": "Theme Studio",
+    "file": "theme-studio.webp",
+    "title": "Live Theme Studio & Display Scaling",
+    "caption": "Six built-in dark and light presets (Warm Tube Amp shown), automatic HiDPI scaling, live color customization, and shareable theme files."
+  }
+]

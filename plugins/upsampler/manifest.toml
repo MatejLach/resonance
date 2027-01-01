@@ -1,0 +1,41 @@
+id = "org.resonance.dsp.upsampler"
+name = "2x Linear-Phase Upsampler"
+version = "1.0.0"
+api_version = 1
+author = "Resonance Project"
+description = "64-bit linear-phase 2x integer sample-rate upsampler (44.1 to 88.2 kHz, 48 to 96 kHz)."
+license = "AGPL-3.0-or-later"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["audio_dsp"]
+affects_bit_perfect = true
+
+[permissions]
+allowed_hosts = []
+allow_lan = false
+kv_storage = false
+
+[limits]
+max_memory_mb = 16
+
+[[settings]]
+key = "factor"
+label = "Upsampling Factor"
+description = "Integer oversampling multiplier (2 = double native rate, 1 = pass-through)."
+kind = "number"
+default = 2
+min = 1
+max = 2
+step = 1
+unit = "x"
+
+[[settings]]
+key = "max_rate"
+label = "Maximum Output Rate"
+description = "Bypass upsampling if 2x source sample rate would exceed your DAC's maximum rate."
+kind = "number"
+default = 384000
+min = 44100
+max = 768000
+step = 44100
+unit = "Hz"
